@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_mea_targets
+    columns:
+      - name: unit
+        data_tests:
+          - not_null
+      - name: reporting_month
+        data_tests:
+          - not_null
+      - name: data_item
+        data_tests:
+          - not_null
+
+  - name: stg_daily_actuals
+    columns:
+      - name: unit
+        data_tests:
+          - not_null
+      - name: activity_date
+        data_tests:
+          - not_null
+      - name: data_item
+        data_tests:
+          - not_null
+
+  - name: fct_mea_mid_month_check
+    columns:
+      - name: unit
+        data_tests:
+          - not_null
+      - name: reporting_month
+        data_tests:
+          - not_null
+      - name: as_of_date
+        data_tests:
+          - not_null
+      - name: expected_so_far
+        data_tests:
+          - not_null
+      - name: actual_so_far
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['on_track', 'behind', 'no_actual']

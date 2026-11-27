@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: mea_agreement
+    database: default
+    schema: default
+    tables:
+      - name: mea_targets
+      - name: daily_actuals

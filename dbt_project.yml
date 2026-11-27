@@ -1,0 +1,23 @@
+name: 'springer_mea_mid_month_check'
+version: '1.0.0'
+config-version: 2
+
+profile: 'springer_mea_quality'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  springer_mea_mid_month_check:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
